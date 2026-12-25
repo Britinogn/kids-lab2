@@ -34,7 +34,7 @@ Copy `.env.example` to `.env` for local development. Set the following values in
 | `NUXT_PUBLIC_SITE_NAME` | Academy name used in page metadata |
 | `NUXT_PUBLIC_WHATSAPP_NUMBER` | International number with country code, using digits only |
 | `NUXT_PUBLIC_CONTACT_EMAIL` | Contact email |
-| `NUXT_PUBLIC_INSTAGRAM_URL`, `NUXT_PUBLIC_FACEBOOK_URL` | Full social profile URLs |
+| `NUXT_PUBLIC_INSTAGRAM_URL`, `NUXT_PUBLIC_FACEBOOK_URL`, `NUXT_PUBLIC_TIKTOK_URL` | Full social profile URLs |
 | `NUXT_PUBLIC_GA4_ID`, `NUXT_PUBLIC_META_PIXEL_ID` | Optional analytics IDs |
 | `NUXT_PUBLIC_SHOW_FEES` | Set to `true` to display the fees content |
 | `NUXT_PUBLIC_SEARCH_CONSOLE_VERIFICATION` | Optional Google verification token |

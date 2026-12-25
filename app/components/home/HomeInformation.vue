@@ -11,14 +11,19 @@ const { chatLink, available } = useWhatsApp()
       <div class="container-wide about-grid">
         <div class="about-photos">
           <ImageSlot v-bind="siteContent.images.about" src="/images/happychild.jpg"/>
-          <ImageSlot v-bind="siteContent.images.reading" src="/images/happychild.jpg" warm />
+          <ImageSlot v-bind="siteContent.images.reading" src="/images/aboutimg2.jpeg" warm />
         </div>
         <div class="stack">
           <div>
             <p class="eyebrow">About Us</p>
-            <h2 id="about-heading">Learning that starts with the child.</h2>
+            <h2 id="about-heading">About Us – Kiddies HomeLab</h2>
           </div>
           <p v-for="paragraph in siteContent.about" :key="paragraph" :class="{ 'small-note': paragraph.startsWith('[') }">{{ paragraph.replace('Kiddies HomeLab Online Academy', String(config.siteName)) }}</p>
+          <p><strong>Our Motto:</strong> <em>{{ siteContent.aboutMotto }}</em></p>
+          <div>
+            <p><strong>{{ siteContent.coordinator }}</strong></p>
+            <p class="small-note">{{ siteContent.coordinatorTitle }}</p>
+          </div>
           <div><a class="button button-navy" href="#enrol" data-action="enrol">Enrol Your Child</a></div>
         </div>
       </div>
@@ -33,7 +38,9 @@ const { chatLink, available } = useWhatsApp()
             <IconSet :name="subject.icon" />
             <h3>{{ subject.name }}</h3>
             <p class="muted">{{ subject.description }}</p>
-            <div class="flex flex-wrap gap-2"><span v-for="topic in subject.topics" :key="topic" class="tag">{{ topic }}</span></div>
+            <div class="flex flex-wrap gap-2">
+              <!-- <span v-for="topic in subject.topics" :key="topic" class="tag">{{ topic }}</span> -->
+            </div>
           </article>
         </div>
       </div>
@@ -43,7 +50,7 @@ const { chatLink, available } = useWhatsApp()
       <div class="container-wide">
         <h2 id="programmes-heading" class="section-heading">Our programmes</h2>
         <div class="four-grid">
-          <article v-for="programme in siteContent.programmes" :key="programme.name" class="card programme-card">
+          <article v-for="programme in siteContent.programmes" :id="programme.name.toLowerCase().replaceAll(' ', '-')" :key="programme.name" class="card programme-card">
             <IconSet :name="programme.icon" />
             <h3>{{ programme.name }}</h3>
             <p class="small-note text-purple font-bold">{{ programme.range }}</p>
@@ -56,17 +63,30 @@ const { chatLink, available } = useWhatsApp()
     </section>
 
     <section id="special-needs" class="section-space purple-section grid-pattern" aria-labelledby="support-heading">
-      <div class="container-wide split">
-        <div class="stack">
-          <h2 id="support-heading">Special Needs Support</h2>
-          <p>Children learn in different ways. We adapt the pace, format and attention to suit your child, and we talk with you about what helps.</p>
-          <p class="small-note muted">This is learning support, not medical or therapeutic care.</p>
-          <div><a class="button button-gold" href="#enrol" :data-programme="siteContent.special.name">Talk to us about your child</a></div>
+      <div class="container-wide special-layout">
+        <div class="special-intro stack">
+          <p class="eyebrow special-eyebrow">Personalised learning support</p>
+          <h2 id="support-heading">{{ siteContent.special.name }}</h2>
+          <p class="special-tagline">{{ siteContent.special.tagline }}</p>
+          <p v-for="paragraph in siteContent.special.introduction" :key="paragraph">{{ paragraph }}</p>
+          <div class="special-action">
+            <a class="button button-gold" href="#enrol" :data-programme="siteContent.special.name">Talk to us about your child</a>
+          </div>
         </div>
-        <div class="principle-grid">
-          <article v-for="item in siteContent.principles" :key="item.title" class="dark-card">
-            <h3 class="text-xl">{{ item.title }}</h3><p class="small-note muted">{{ item.text }}</p>
-          </article>
+        <div class="special-support dark-card">
+          <h3>Our support includes</h3>
+          <ul class="support-list">
+            <li v-for="item in siteContent.special.support" :key="item">
+              <IconSet name="check" />
+              <span>{{ item }}</span>
+            </li>
+          </ul>
+          <p class="small-note muted special-disclaimer">This is learning support, not medical or therapeutic care.</p>
+        </div>
+        <div class="special-commitment">
+          <h3>Our Commitment</h3>
+          <p v-for="item in siteContent.special.commitment" :key="item">{{ item }}</p>
+          <p class="special-motto">Every Child Counts, Every Child Matters.</p>
         </div>
       </div>
     </section>
@@ -80,7 +100,7 @@ const { chatLink, available } = useWhatsApp()
             <h3>{{ step.title }}</h3><p class="muted">{{ step.text }}</p>
           </article>
         </div>
-        <p class="small-note mt-5">[Confirm the real enrolment process before launch]</p>
+        <!-- <p class="small-note mt-5">[Confirm the real enrolment process before launch]</p> -->
       </div>
     </section>
 
@@ -95,7 +115,7 @@ const { chatLink, available } = useWhatsApp()
       </div>
     </section>
 
-    <section class="section-space alternate" aria-labelledby="tutors-heading">
+    <!-- <section class="section-space alternate" aria-labelledby="tutors-heading">
       <div class="container-wide">
         <h2 id="tutors-heading">Meet the tutors</h2>
         <p class="muted mt-4 mb-7">Real tutor names, photos and qualifications go here once confirmed.</p>
@@ -106,7 +126,7 @@ const { chatLink, available } = useWhatsApp()
           </article>
         </div>
       </div>
-    </section>
+    </section> -->
 
     <section class="section-space dark-section grid-pattern" aria-labelledby="online-heading">
       <div class="container-wide split">
@@ -121,18 +141,25 @@ const { chatLink, available } = useWhatsApp()
 
     <section id="testimonials" class="section-space alternate" aria-labelledby="testimonials-heading">
       <div class="container-wide">
-        <h2 id="testimonials-heading" class="section-heading">From parents</h2>
-        <div class="three-grid">
+        <div class="section-heading">
+          <p class="eyebrow">From parents</p>
+          <h2 id="testimonials-heading">What Parents Are Saying</h2>
+          <h3 class="mt-3">Hear From Our Happy Parents</h3>
+          <p class="muted mt-3 max-w-3xl">{{ siteContent.testimonialsIntro }}</p>
+        </div>
+        <div class="testimonials-grid">
           <article v-for="(testimonial, index) in siteContent.testimonials" :key="index" class="card ruled stack">
+            <h3>{{ testimonial.title }}</h3>
             <p>{{ testimonial.quote }}</p>
-            <p class="small-note text-purple font-bold">Placeholder · {{ testimonial.author }}</p>
+            <p class="small-note text-purple font-bold">— {{ testimonial.author }}</p>
+            <span class="testimonial-placeholder">Sample testimonial · Confirm before publishing</span>
           </article>
         </div>
-        <p class="small-note mt-5">Placeholders only. Replace with real, permitted parent feedback.</p>
+        <p class="testimonial-motto">Every Child Counts, Every Child Matters.</p>
       </div>
     </section>
 
-    <section class="section-space" aria-labelledby="fees-heading">
+    <!-- <section class="section-space" aria-labelledby="fees-heading">
       <div class="container-wide">
         <h2 id="fees-heading" class="section-heading">Fees and schedule</h2>
         <div class="two-grid">
@@ -140,7 +167,7 @@ const { chatLink, available } = useWhatsApp()
           <article class="card"><h3>Lesson times</h3><p class="muted mt-2">{{ siteContent.schedule }}</p></article>
         </div>
       </div>
-    </section>
+    </section> -->
 
     <section class="purple-section py-8" aria-labelledby="chat-heading">
       <div class="container-wide flex flex-wrap items-center justify-between gap-5">

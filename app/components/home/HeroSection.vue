@@ -17,22 +17,43 @@ const lead = computed(() => siteContent.hero.lead.replace('Kiddies HomeLab Onlin
       <circle cx="40" cy="22" r="15" />
     </svg>
     <div class="container-wide hero-grid">
-      <div class="hero-copy">
-        <h1 id="hero-heading">Every Child <span class="text-gold">Counts</span>,<br> Every Child Matters.</h1>
-        <p class="hero-lead">{{ lead }}</p>
-        <p class="hero-sub">{{ siteContent.hero.sub }}</p>
-        <div class="hero-actions">
-          <a class="button button-gold" href="#enrol" @click="track('enrol_cta_click'); track('scroll_to_enrol')">Enrol Your Child</a>
-          <a class="button button-light" :href="chatLink" :target="available ? '_blank' : undefined" :rel="available ? 'noopener noreferrer' : undefined" @click="track('whatsapp_click', { location: 'hero' })">Chat on WhatsApp</a>
-        </div>
+    <div class="hero-copy">
+      <h1 id="hero-heading">
+        Every Child <span class="text-gold">Counts</span>,<br>
+        Every Child Matters.
+      </h1>
+
+      <p class="hero-lead">{{ lead }}</p>
+      <p class="hero-sub">{{ siteContent.hero.sub }}</p>
+
+      <div class="hero-actions">
+        <a
+          class="button button-gold"
+          href="#enrol"
+          @click="track('enrol_cta_click'); track('scroll_to_enrol')"
+        >
+          Enrol Your Child
+        </a>
+
+        <a
+          class="button button-light"
+          :href="chatLink"
+          :target="available ? '_blank' : undefined"
+          :rel="available ? 'noopener noreferrer' : undefined"
+          @click="track('whatsapp_click', { location: 'hero' })"
+        >
+          Chat on WhatsApp
+        </a>
       </div>
-      <ImageSlot
-        v-bind="siteContent.images.hero"
-        src="/images/happychild.jpg"
-        class="hero-photo"
-        priority
-      />
     </div>
+
+  <ImageSlot
+    v-bind="siteContent.images.hero"
+    src="/images/heroimg.jpeg"
+    class="hero-photo hero-photo--rectangle"
+    priority
+  />
+</div>
     <svg class="hero-wave" viewBox="0 0 1440 32" preserveAspectRatio="none" aria-hidden="true">
       <path fill="currentColor" d="M0 20C280 2 470 29 740 18S1180 2 1440 15V32H0Z" />
     </svg>

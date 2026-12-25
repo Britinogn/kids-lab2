@@ -31,6 +31,7 @@ const contacts = computed(() => [
   ...(config.contactEmail ? [{ title: 'Email', value: String(config.contactEmail), href: 'mailto:' + config.contactEmail, action: 'Send an email', external: false }] : []),
   ...(config.instagramUrl ? [{ title: 'Instagram', value: 'Instagram', href: String(config.instagramUrl), action: 'Follow us', external: true }] : []),
   ...(config.facebookUrl ? [{ title: 'Facebook', value: 'Facebook', href: String(config.facebookUrl), action: 'Follow us', external: true }] : []),
+  ...(config.tiktokUrl ? [{ title: 'TikTok', value: 'TikTok', href: String(config.tiktokUrl), action: 'Follow us', external: true }] : []),
 ])
 
 const siteUrl = String(config.siteUrl || '').replace(/\/$/, '')
@@ -42,7 +43,7 @@ useHead({
     innerHTML: JSON.stringify({
       '@context': 'https://schema.org',
       '@graph': [
-        { '@type': 'EducationalOrganization', name: config.siteName, description: 'Online Mathematics and English tutoring for children.', ...(siteUrl ? { url: siteUrl, logo: siteUrl + '/favicon.svg' } : {}), ...((config.instagramUrl || config.facebookUrl) ? { sameAs: [config.instagramUrl, config.facebookUrl].filter(Boolean) } : {}), ...(config.contactEmail ? { contactPoint: { '@type': 'ContactPoint', email: config.contactEmail } } : {}) },
+        { '@type': 'EducationalOrganization', name: config.siteName, description: 'Online Mathematics and English tutoring for children.', ...(siteUrl ? { url: siteUrl, logo: siteUrl + '/favicon.svg' } : {}), ...((config.instagramUrl || config.facebookUrl || config.tiktokUrl) ? { sameAs: [config.instagramUrl, config.facebookUrl, config.tiktokUrl].filter(Boolean) } : {}), ...(config.contactEmail ? { contactPoint: { '@type': 'ContactPoint', email: config.contactEmail } } : {}) },
         { '@type': 'WebSite', name: config.siteName, ...(siteUrl ? { url: siteUrl + '/' } : {}) },
         { '@type': 'WebPage', name: 'Online Maths and English Tutoring', ...(siteUrl ? { url: siteUrl + '/' } : {}) },
       ],

@@ -3,7 +3,7 @@
 Replace the bracketed placeholders in `app/content/site.ts` when the academy supplies approved information.
 
 - Confirm the academy name, public domain, logo lockup, and coverage or location if it should be published.
-- Supply the WhatsApp number with country code, contact email, Instagram URL and Facebook URL.
+- Supply the WhatsApp number with country code, contact email, Instagram URL, Facebook URL and TikTok profile URL.
 - Confirm Kindergarten ages and all class and grade ranges.
 - Confirm the Mathematics and English topics and programme descriptions.
 - Supply the academy story, mission and philosophy.
