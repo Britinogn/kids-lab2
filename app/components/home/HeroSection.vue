@@ -51,6 +51,7 @@ const lead = computed(() => siteContent.hero.lead.replace('Kiddies HomeLab Onlin
     v-bind="siteContent.images.hero"
     src="/images/heroimg.jpeg"
     class="hero-photo hero-photo--rectangle"
+    fit="cover"
     priority
   />
 </div>

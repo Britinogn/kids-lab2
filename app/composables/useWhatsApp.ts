@@ -1,5 +1,6 @@
 export interface Enquiry {
   parent: string
+  email: string
   phone: string
   child: string
   programme: string
@@ -24,12 +25,13 @@ export function useWhatsApp() {
     }).join(', ')
     const message = [
       'Hello, I would like to enquire about online tutoring.',
-      'Parent or guardian: ' + details.parent,
-      'Phone: ' + details.phone,
-      'Child: ' + details.child,
-      'Programme: ' + details.programme,
-      details.className ? 'Current class: ' + details.className : '',
-      details.information ? 'Additional information: ' + details.information : '',
+      '*Parent or guardian: ' + details.parent + '*',
+      details.email ? '*Email: ' + details.email + '*' : '',
+      '*Phone: ' + details.phone + '*',
+      '*Child: ' + details.child + '*',
+      '*Programme: ' + details.programme + '*',
+      details.className ? '*Current class: ' + details.className + '*' : '',
+      details.information ? '*Additional information: ' + details.information + '*' : '',
       source ? 'Source: ' + source : '',
     ].filter(Boolean).join('\n')
     const link = makeLink(message)

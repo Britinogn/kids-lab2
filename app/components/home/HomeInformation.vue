@@ -10,8 +10,8 @@ const { chatLink, available } = useWhatsApp()
     <section id="about" class="section-space" aria-labelledby="about-heading">
       <div class="container-wide about-grid">
         <div class="about-photos">
-          <ImageSlot v-bind="siteContent.images.about" src="/images/happychild.jpg"/>
-          <ImageSlot v-bind="siteContent.images.reading" src="/images/aboutimg2.jpeg" warm />
+          <ImageSlot v-bind="siteContent.images.about" src="/images/founder.jpeg" fit="cover"/>
+          <ImageSlot v-bind="siteContent.images.reading" src="/images/aboutimg2.jpeg"  warm />
         </div>
         <div class="stack">
           <div>
@@ -25,6 +25,21 @@ const { chatLink, available } = useWhatsApp()
             <p class="small-note">{{ siteContent.coordinatorTitle }}</p>
           </div>
           <div><a class="button button-navy" href="#enrol" data-action="enrol">Enrol Your Child</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="founder" class="section-space alternate" aria-labelledby="founder-heading">
+      <div class="container-wide founder-grid">
+        <ImageSlot
+          v-bind="siteContent.images.founder" src="/images/founder.jpeg"
+          fit="cover"
+          class="founder-photo"
+        />
+        <div class="founder-copy stack">
+          <p class="eyebrow">Meet our founder</p>
+          <h2 id="founder-heading">{{ siteContent.founder.name }}</h2>
+          <p class="founder-role">{{ siteContent.founder.role }}</p>
         </div>
       </div>
     </section>
@@ -115,22 +130,9 @@ const { chatLink, available } = useWhatsApp()
       </div>
     </section>
 
-    <!-- <section class="section-space alternate" aria-labelledby="tutors-heading">
-      <div class="container-wide">
-        <h2 id="tutors-heading">Meet the tutors</h2>
-        <p class="muted mt-4 mb-7">Real tutor names, photos and qualifications go here once confirmed.</p>
-        <div class="three-grid">
-          <article v-for="(tutor, index) in siteContent.tutors" :key="index" class="card stack">
-            <ImageSlot v-bind="siteContent.images.tutor" src="/images/happychild.jpg" class="aspect-[1.6]" />
-            <h3>{{ tutor.name }}</h3><p class="small-note">{{ tutor.qualification }}</p>
-          </article>
-        </div>
-      </div>
-    </section> -->
-
     <section class="section-space dark-section grid-pattern" aria-labelledby="online-heading">
       <div class="container-wide split">
-        <div><h2 id="online-heading">Learning online, made simple</h2><p class="muted mt-4">Lessons run live on [platform to confirm]. You don’t need special software or skills.</p></div>
+        <div><h2 id="online-heading">Learning online, made simple</h2><p class="muted mt-4">Lesson run live in zoom or Google meet. You don’t need special software or skills.</p></div>
         <div class="principle-grid">
           <article v-for="item in siteContent.online" :key="item.title" class="dark-card">
             <h3 class="text-xl">{{ item.title }}</h3><p class="small-note muted">{{ item.text }}</p>
@@ -152,7 +154,7 @@ const { chatLink, available } = useWhatsApp()
             <h3>{{ testimonial.title }}</h3>
             <p>{{ testimonial.quote }}</p>
             <p class="small-note text-purple font-bold">— {{ testimonial.author }}</p>
-            <span class="testimonial-placeholder">Sample testimonial · Confirm before publishing</span>
+            <!-- <span class="testimonial-placeholder">Sample testimonial · Confirm before publishing</span> -->
           </article>
         </div>
         <p class="testimonial-motto">Every Child Counts, Every Child Matters.</p>

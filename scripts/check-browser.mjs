@@ -37,6 +37,7 @@ try {
     })
     await page.goto(origin + '/?utm_source=browser-check')
     if (width === 360 || width === 1280) await page.screenshot({ path: '.output/home-' + width + '.png' })
+    if (width === 360 || width === 1280) await page.locator('#enrol').screenshot({ path: '.output/enrol-' + width + '.png' })
     assert.equal(await page.locator('h1').count(), 1)
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), 'Horizontal overflow at ' + width)
     const missing = await page.locator('a[href^="#"], a[href^="/#"]').evaluateAll(links =>

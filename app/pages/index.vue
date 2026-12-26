@@ -33,6 +33,32 @@ const contacts = computed(() => [
   ...(config.facebookUrl ? [{ title: 'Facebook', value: 'Facebook', href: String(config.facebookUrl), action: 'Follow us', external: true }] : []),
   ...(config.tiktokUrl ? [{ title: 'TikTok', value: 'TikTok', href: String(config.tiktokUrl), action: 'Follow us', external: true }] : []),
 ])
+const enrolContacts = computed(() => [
+  {
+    title: 'WhatsApp',
+    value: available.value ? String(config.whatsappNumber) : '[WhatsApp number]',
+    href: available.value ? chatLink.value : '',
+    kind: 'whatsapp',
+  },
+  ...(config.contactEmail ? [{
+    title: 'Email',
+    value: String(config.contactEmail),
+    href: 'mailto:' + config.contactEmail,
+    kind: 'email',
+  }] : []),
+  ...(config.instagramUrl ? [{
+    title: 'Instagram',
+    value: 'Visit Instagram',
+    href: String(config.instagramUrl),
+    kind: 'instagram',
+  }] : []),
+  ...(config.facebookUrl ? [{
+    title: 'Facebook',
+    value: 'Visit Facebook',
+    href: String(config.facebookUrl),
+    kind: 'facebook',
+  }] : []),
+])
 
 const siteUrl = String(config.siteUrl || '').replace(/\/$/, '')
 useHead({
@@ -60,20 +86,66 @@ useHead({
     <LazyHomeInformation hydrate-never />
 
     <section id="enrol" class="section-space enrol-section" aria-labelledby="enrol-heading">
-      <div class="container-wide split">
-        <div class="stack"><h2 id="enrol-heading">Tell us about your child.</h2><p>Send an enquiry and we will reply on WhatsApp or by email.</p><p class="small-note">[Confirm reply time and enrolment steps]</p></div>
+      <div class="container-wide enrol-layout">
+        <div class="enrol-intro">
+          <p class="eyebrow">Enrol now</p>
+          <h2 id="enrol-heading" class="enrol-title">Enrol your child</h2>
+          <p class="enrol-lead">Tell us a little about your child and the programme you are interested in. We will reply to you directly.</p>
+          <div class="enrol-contact-list">
+            <a
+              v-for="contact in enrolContacts"
+              :key="contact.title"
+              class="enrol-contact"
+              :class="'enrol-contact--' + contact.kind"
+              :href="contact.href || undefined"
+              :target="contact.href && contact.kind !== 'email' ? '_blank' : undefined"
+              :rel="contact.href && contact.kind !== 'email' ? 'noopener noreferrer' : undefined"
+              @click="contact.kind === 'whatsapp' && available && track('whatsapp_click', { location: 'contact' })"
+            >
+              <span class="enrol-contact-icon" aria-hidden="true">
+                <IconSet v-if="contact.kind === 'whatsapp'" name="chat" />
+                <IconSet v-else-if="contact.kind === 'email'" name="mail" />
+                <span v-else>{{ contact.kind === 'instagram' ? 'IG' : 'f' }}</span>
+              </span>
+              <span class="enrol-contact-copy">
+                <strong>{{ contact.title }}</strong>
+                <small>{{ contact.value }}</small>
+              </span>
+            </a>
+          </div>
+          <aside class="enrol-next">
+            <h3>What happens next</h3>
+            <p>[Enrolment steps, fees and schedules to be confirmed by the academy.]</p>
+          </aside>
+        </div>
         <LazyEnrolmentForm hydrate-on-visible />
       </div>
     </section>
 
     <section class="section-space" aria-labelledby="contact-heading">
       <div class="container-wide">
-        <h2 id="contact-heading" class="section-heading">Talk to us</h2>
-        <div v-if="contacts.length" class="three-grid">
-          <article v-for="contact in contacts" :key="contact.title" class="card stack">
-            <h3>{{ contact.title }}</h3><p class="small-note">{{ contact.value }}</p>
-            <a class="button button-outline" :href="contact.href" :target="contact.external ? '_blank' : undefined" :rel="contact.external ? 'noopener noreferrer' : undefined" @click="contact.title === 'WhatsApp' && track('whatsapp_click', { location: 'contact' })">{{ contact.action }}</a>
-          </article>
+        <p class="eyebrow contact-eyebrow">Contact</p>
+        <h2 id="contact-heading" class="contact-heading">Get in touch</h2>
+        <div v-if="contacts.length" class="contact-grid">
+          <a
+            v-for="contact in contacts"
+            :key="contact.title"
+            class="contact-card"
+            :href="contact.href"
+            :target="contact.external ? '_blank' : undefined"
+            :rel="contact.external ? 'noopener noreferrer' : undefined"
+            @click="contact.title === 'WhatsApp' && track('whatsapp_click', { location: 'contact' })"
+          >
+            <span class="contact-card-icon" :class="'contact-card-icon--' + contact.title.toLowerCase()" aria-hidden="true">
+              <IconSet v-if="contact.title === 'WhatsApp'" name="chat" />
+              <IconSet v-else-if="contact.title === 'Email'" name="mail" />
+              <span v-else>{{ contact.title === 'Instagram' ? 'IG' : contact.title === 'Facebook' ? 'f' : 'TT' }}</span>
+            </span>
+            <span class="contact-card-copy">
+              <strong>{{ contact.title }}</strong>
+              <small>{{ contact.title === 'WhatsApp' ? contact.value : contact.title === 'Email' ? contact.value : 'Visit ' + contact.title }}</small>
+            </span>
+          </a>
         </div>
         <p v-else class="small-note">[Contact details to be confirmed]</p>
       </div>

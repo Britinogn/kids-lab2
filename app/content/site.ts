@@ -1,4 +1,4 @@
-export type IconName = 'blocks' | 'pencil' | 'book' | 'calculator' | 'heart' | 'chat' | 'menu' | 'close' | 'device' | 'wifi' | 'home' | 'user' | 'check' | 'mail' | 'arrow'
+export type IconName = 'blocks' | 'pencil' | 'book' | 'calculator' | 'heart' | 'chat' | 'menu' | 'close' | 'device' | 'wifi' | 'home' | 'user' | 'check' | 'mail' | 'arrow' | 'arrow-up' | 'facebook' | 'instagram' | 'tiktok' | 'linkedin' | 'twitter'
 
 export interface Programme {
   name: string
@@ -29,6 +29,10 @@ export const siteContent = {
   aboutMotto: 'Every Child Counts, Every Child Matters.',
   coordinator: 'Ms. Floraqueenet Ijeoma OBIAHUBA',
   coordinatorTitle: 'CO-ORDINATOR',
+  founder: {
+    name: 'Ms. Floraqueenet Ijeoma OBIAHUBA',
+    role: 'CO-ORDINATOR',
+  },
   programmes: [
     { name: 'Kindergarten', icon: 'blocks', range: 'Age range 4 - 6', short: 'First numbers, letters and sounds.', description: 'A gentle, playful start to numbers, letters and sounds.' },
     { name: 'Lower Primary', icon: 'pencil', range: 'Primary 1–3 · Grade 1–3', short: 'Reading fluency and number sense.', description: 'Firm foundations in reading, writing and number work.' },
@@ -126,5 +130,6 @@ export const siteContent = {
     about: { src: '', alt: 'Tutor supporting a child with learning', caption: 'Photo: tutor and child' },
     reading: { src: '', alt: 'Child reading a book', caption: 'Photo: child reading' },
     tutor: { src: '', alt: 'Academy tutor', caption: 'Tutor photo' },
+    founder: { src: '', alt: 'Portrait of Kiddies HomeLab founder Ms. Floraqueenet Ijeoma OBIAHUBA', caption: 'Founder photo' },
   },
 } as const
