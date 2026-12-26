@@ -53,6 +53,7 @@ const { chatLink, available } = useWhatsApp()
             <IconSet :name="subject.icon" />
             <h3>{{ subject.name }}</h3>
             <p class="muted">{{ subject.description }}</p>
+            <a class="button button-outline" :href="subject.href">Explore online {{ subject.name }} tutoring</a>
             <div class="flex flex-wrap gap-2">
               <!-- <span v-for="topic in subject.topics" :key="topic" class="tag">{{ topic }}</span> -->
             </div>

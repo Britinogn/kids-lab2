@@ -59,7 +59,7 @@ export default defineNuxtConfig({
       adobe: false,
     },
   },
-  nitro: { prerender: { routes: ['/', '/privacy', '/404.html'] } },
+  nitro: { prerender: { routes: ['/', '/privacy', '/online-math-tutor', '/online-english-tutor', '/404.html'] } },
   routeRules: { '/**': { prerender: true } },
   vite: {
     plugins: [

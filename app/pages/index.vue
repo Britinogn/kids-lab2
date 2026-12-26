@@ -5,10 +5,10 @@ const { track } = useAnalytics()
 const selected = useState<string>('selected-programme', () => '')
 
 useSeoMeta({
-  title: 'Online Maths and English Tutoring | ' + config.siteName,
-  description: 'Personalised online Mathematics and English tutoring for children from Kindergarten to Middle School. Explore programmes and enquire with Kiddies HomeLab.',
-  ogTitle: 'Online Maths and English Tutoring | ' + config.siteName,
-  ogDescription: 'Personalised online tutoring in Mathematics and English from Kindergarten to Middle School.',
+  title: 'Online Maths and English Tutoring for Children | ' + config.siteName,
+  description: 'Personalised online tutoring for children in Mathematics and English, from Kindergarten to Middle School. Explore our Maths programmes and enquire with Kiddies HomeLab.',
+  ogTitle: 'Online Maths and English Tutoring for Children | ' + config.siteName,
+  ogDescription: 'Personalised online Maths and English tutoring for children from Kindergarten to Middle School.',
   ogType: 'website',
   ogImage: '/og-image.png',
   twitterCard: 'summary_large_image',
@@ -69,7 +69,7 @@ useHead({
     innerHTML: JSON.stringify({
       '@context': 'https://schema.org',
       '@graph': [
-        { '@type': 'EducationalOrganization', name: config.siteName, description: 'Online Mathematics and English tutoring for children.', ...(siteUrl ? { url: siteUrl, logo: siteUrl + '/favicon.svg' } : {}), ...((config.instagramUrl || config.facebookUrl || config.tiktokUrl) ? { sameAs: [config.instagramUrl, config.facebookUrl, config.tiktokUrl].filter(Boolean) } : {}), ...(config.contactEmail ? { contactPoint: { '@type': 'ContactPoint', email: config.contactEmail } } : {}) },
+        { '@type': 'EducationalOrganization', name: config.siteName, description: 'Personalised online Maths and English tutoring for children from Kindergarten to Middle School.', ...(siteUrl ? { url: siteUrl, logo: siteUrl + '/favicon.svg' } : {}), ...((config.instagramUrl || config.facebookUrl || config.tiktokUrl) ? { sameAs: [config.instagramUrl, config.facebookUrl, config.tiktokUrl].filter(Boolean) } : {}), ...(config.contactEmail ? { contactPoint: { '@type': 'ContactPoint', email: config.contactEmail } } : {}) },
         { '@type': 'WebSite', name: config.siteName, ...(siteUrl ? { url: siteUrl + '/' } : {}) },
         { '@type': 'WebPage', name: 'Online Maths and English Tutoring', ...(siteUrl ? { url: siteUrl + '/' } : {}) },
       ],

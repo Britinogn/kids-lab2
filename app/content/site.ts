@@ -17,8 +17,8 @@ export const siteContent = {
     { label: 'Testimonials', href: '/#testimonials' },
   ],
   hero: {
-    lead: 'Give your child the confidence to learn, grow and excel with Kiddies HomeLab Online Academy.',
-    sub: 'Engaging, personalised online tutoring in Mathematics and English for children from Kindergarten to Middle School.',
+    lead: 'Personalised online tutoring for children in Mathematics and English, helping every learner grow in confidence.',
+    sub: 'Live online Maths and English lessons for Kindergarten, Primary and Middle School learners, tailored to each child’s pace.',
   },
   about: [
     'At Kiddies HomeLab, we believe that every child deserves the opportunity to learn, grow and succeed.',
@@ -34,10 +34,10 @@ export const siteContent = {
     role: 'CO-ORDINATOR',
   },
   programmes: [
-    { name: 'Kindergarten', icon: 'blocks', range: 'Age range 4 - 6', short: 'First numbers, letters and sounds.', description: 'A gentle, playful start to numbers, letters and sounds.' },
-    { name: 'Lower Primary', icon: 'pencil', range: 'Primary 1–3 · Grade 1–3', short: 'Reading fluency and number sense.', description: 'Firm foundations in reading, writing and number work.' },
-    { name: 'Upper Primary', icon: 'book', range: 'Primary 4–6 · Grade 4–6', short: 'Comprehension, writing, problem solving.', description: 'More independent thinking in comprehension and problem solving.' },
-    { name: 'Middle School', icon: 'calculator', range: 'JSS 1–3 · Grade 7–9', short: 'Deeper maths, confident English.', description: 'Support for more challenging maths and English.' },
+    { name: 'Kindergarten', icon: 'blocks', range: 'Age range 4 - 6', short: 'First numbers, letters and sounds.', description: 'Playful online Maths and English tutoring to build early number, letter and sound skills.' },
+    { name: 'Lower Primary', icon: 'pencil', range: 'Primary 1–3 · Grade 1–3', short: 'Reading fluency and number sense.', description: 'Online tutoring for Primary 1–3 learners in reading, writing, Maths and English.' },
+    { name: 'Upper Primary', icon: 'book', range: 'Primary 4–6 · Grade 4–6', short: 'Comprehension, writing, problem solving.', description: 'Online English and Maths support for Primary 4–6, including comprehension, writing and problem solving.' },
+    { name: 'Middle School', icon: 'calculator', range: 'JSS 1–3 · Grade 7–9', short: 'Deeper maths, confident English.', description: 'Online Maths and English tutoring for middle school and JSS 1–3 learners, with support for more challenging topics.' },
   ] satisfies Programme[],
   special: {
     name: 'Special Education & Individualised Learning Support',
@@ -46,7 +46,7 @@ export const siteContent = {
     tagline: 'Every Child Learns Differently. Every Child Deserves to Thrive.',
     introduction: [
       'At Kiddies HomeLab, we believe every child has the ability to learn and grow when given the right support.',
-      'We provide personalised special education support tailored to each child’s unique learning needs, abilities and pace.',
+      'We provide individualised online special education support tailored to each child’s unique learning needs, abilities and pace.',
       'Our approach focuses on patience, encouragement, structured learning and individual attention to help children develop academic, communication and essential life skills.',
     ],
     support: [
@@ -64,8 +64,8 @@ export const siteContent = {
     ],
   },
   subjects: [
-    { name: 'Mathematics', icon: 'calculator' as IconName, description: 'Number sense, problem solving. This helps children understand the why and not just the method.' },
-    { name: 'English', icon: 'book' as IconName, description: 'Reading, writing and speaking with confidence, built through short, regular practice.' },
+    { name: 'Mathematics', href: '/online-math-tutor', icon: 'calculator' as IconName, description: 'Online Mathematics tutoring for children, building number sense and problem-solving skills.' },
+    { name: 'English', href: '/online-english-tutor', icon: 'book' as IconName, description: 'Online English tutoring for children, building confidence in reading, writing and speaking.' },
   ],
   principles: [
     { title: 'Individual attention', text: 'Time and focus for one child at a time.' },
