@@ -131,8 +131,7 @@ button, select { cursor: pointer; }
 .enrol-contact-copy { display: grid; line-height: 1.35; gap: 3px; }
 .enrol-contact-copy strong { font-size: 16px; }
 .enrol-contact-copy small { color: #455a79; font-size: 14px; overflow-wrap: anywhere; }
-.enrol-next { margin-top: 2px; border: 1px solid #d9cdbd; border-radius: 16px; padding: 16px; background: rgb(255 255 255 / 68%); }
-.enrol-next h3 { margin-bottom: 6px; font-size: 18px; }
+.enrol-next { margin-top: 2px; }
 .form-card { background: white; border: 0; border-radius: 26px; padding: clamp(24px, 3vw, 36px); gap: 18px; }
 .form-title { margin: 0; font-size: 28px; }
 .field-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }

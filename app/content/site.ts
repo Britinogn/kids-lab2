@@ -76,11 +76,11 @@ export const siteContent = {
   steps: [
     { title: 'Message us', text: 'Tell us your child’s name, class and what you need.' },
     { title: 'We talk with you', text: 'We learn about your child and answer your questions on WhatsApp.' },
-    { title: 'Agree on a plan', text: 'We settle the programme, schedule and fees. [Confirm]' },
+    { title: 'Agree on a plan', text: 'We settle the programme, schedule and fees.' },
     { title: 'Lessons begin', text: 'Your child joins live online lessons, and we share progress updates with you.' },
   ],
   benefits: [
-    { title: 'Qualified tutors', text: 'Patient, individual attention tailored to each child’s learning needs. [Confirm tutor qualifications before launch]' },
+    { title: 'Qualified tutors', text: 'Patient, individual attention tailored to each child’s learning needs.' },
     { title: 'Engaging lessons', text: 'Children take part, not just watch.' },
     { title: 'Personalised learning', text: 'Lessons start from your child’s level.' },
     { title: 'Flexible schedules', text: '24/7' },

@@ -41,7 +41,7 @@ export default defineNuxtConfig({
   },
   site: {
     name: 'Kiddies HomeLab Online Academy',
-    url: process.env.NUXT_PUBLIC_SITE_URL || 'https://example.invalid',
+    url: process.env.NUXT_PUBLIC_SITE_URL || 'https://kiddieshomelab.onrender.com/',
     indexable: true,
     trailingSlash: false,
     defaultLocale: 'en',

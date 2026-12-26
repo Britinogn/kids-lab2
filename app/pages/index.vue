@@ -113,10 +113,13 @@ useHead({
               </span>
             </a>
           </div>
-          <aside class="enrol-next">
-            <h3>What happens next</h3>
-            <p>[Enrolment steps, fees and schedules to be confirmed by the academy.]</p>
-          </aside>
+          <div class="enrol-contact enrol-next">
+            <span class="enrol-contact-icon" aria-hidden="true"><IconSet name="book" /></span>
+            <span class="enrol-contact-copy">
+              <strong>How enrolment works</strong>
+              <small>Message us to discuss your child, agree on a programme, schedule and fees, then begin lessons.</small>
+            </span>
+          </div>
         </div>
         <LazyEnrolmentForm hydrate-on-visible />
       </div>
