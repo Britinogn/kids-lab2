@@ -36,7 +36,7 @@ Copy `.env.example` to `.env` for local development. Set the following values in
 | `NUXT_PUBLIC_CONTACT_EMAIL` | Contact email |
 | `NUXT_PUBLIC_INSTAGRAM_URL`, `NUXT_PUBLIC_FACEBOOK_URL`, `NUXT_PUBLIC_TIKTOK_URL` | Full social profile URLs |
 | `NUXT_PUBLIC_DEVELOPER_INSTAGRAM_URL`, `NUXT_PUBLIC_DEVELOPER_EMAIL`, `NUXT_PUBLIC_DEVELOPER_LINKEDIN_URL`, `NUXT_PUBLIC_DEVELOPER_TWITTER_URL` | Optional contact links shown in the developer credit panel |
-| `NUXT_PUBLIC_GA4_ID`, `NUXT_PUBLIC_META_PIXEL_ID` | Optional analytics IDs |
+| `NUXT_PUBLIC_GTM_ID`, `NUXT_PUBLIC_GA4_ID`, `NUXT_PUBLIC_META_PIXEL_ID` | Optional analytics IDs. GTM is set to the supplied container ID by default. |
 | `NUXT_PUBLIC_SHOW_FEES` | Set to `true` to display the fees content |
 | `NUXT_PUBLIC_SEARCH_CONSOLE_VERIFICATION` | Optional Google verification token |
 
@@ -54,7 +54,7 @@ To use Google Forms or another form service, replace `submitEnquiry()` in `app/c
 
 ## Analytics
 
-Set the GA4 and Meta Pixel IDs in the build environment to enable the consent prompt. Scripts load after acceptance. The visitor’s choice is saved in local storage. Events include WhatsApp clicks, enrolment clicks, form start, programme enquiries and WhatsApp submission. The form’s personal details are not included in analytics events.
+Google Tag Manager, GA4 and Meta Pixel scripts load only after the visitor accepts the consent prompt. The supplied GTM container ID is configured by default. The visitor’s choice is saved in local storage. Events include WhatsApp clicks, enrolment clicks, form start, programme enquiries and WhatsApp submission. The form’s personal details are not included in analytics events.
 
 ## Static deployment
 

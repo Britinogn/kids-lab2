@@ -10,7 +10,7 @@ useHead({
 })
 const { consent } = useConsent()
 const config = useRuntimeConfig().public
-const loadAnalytics = computed(() => consent.value === 'accepted' && Boolean(config.ga4Id || config.metaPixelId))
+const loadAnalytics = computed(() => consent.value === 'accepted' && Boolean(config.gtmId || config.ga4Id || config.metaPixelId))
 </script>
 
 <template>
